@@ -1697,6 +1697,13 @@
                     "spectrum": {
                       "showInput": true
                     }
+                  },
+                  {
+                    "name": "showDraggableShadow",
+                    "type": "boolean",
+                    "label": "Show draggable shadow",
+                    "description": "Soft shadow around each draggable. Off by default.",
+                    "default": false
                   }
                 ]
               },

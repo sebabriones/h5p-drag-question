@@ -71,9 +71,9 @@ html.h5p-iframe .h5p-container.h5p-dragquestion.h5p-semi-fullscreen {
   padding: 0.3em 0.3em;
   line-height: 1.25em;
 
-  -webkit-box-shadow: 0 0 0.2em rgba(0,0,0,0.2);
-  -moz-box-shadow: 0 0 0.2em rgba(0,0,0,0.2);
-  box-shadow: 0 0 0.2em rgba(0,0,0,0.2);
+  -webkit-box-shadow: var(--dq-draggable-box-shadow, none);
+  -moz-box-shadow: var(--dq-draggable-box-shadow, none);
+  box-shadow: var(--dq-draggable-box-shadow, none);
 
   background: var(--dq-draggable-bg, #ddd);
   color: var(--dq-draggable-color, #333);
@@ -115,7 +115,7 @@ html.h5p-iframe .h5p-container.h5p-dragquestion.h5p-semi-fullscreen {
 }
 .h5p-dragquestion .h5p-draggable.ui-draggable-dragging {
   opacity: 0.5;
-  box-shadow: 0 0 0.3em rgba(0,0,0,0.2);
+  box-shadow: var(--dq-draggable-box-shadow-dragging, none);
 }
 .h5p-dragquestion .h5p-draggable.ui-state-disabled {
   opacity: 1;

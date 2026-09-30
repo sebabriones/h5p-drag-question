@@ -572,6 +572,10 @@
                     },
                     {
                       "label": "Color del texto del elemento incorrecto"
+                    },
+                    {
+                      "label": "Mostrar sombra del elemento arrastrable",
+                      "description": "Sombra suave alrededor de cada elemento arrastrable. Desactivada por defecto."
                     }
                   ]
                 },

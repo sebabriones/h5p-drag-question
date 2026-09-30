@@ -423,6 +423,9 @@ function applyDraggableBorderAppearance(draggable, appearance, flat) {
 
   flat.draggableBorderRadius = formatBorderRadiusEm(radius, BORDER_RADIUS_DEFAULT);
   useBorder = isTruthy(draggable.useDraggableBorder);
+  flat.showDraggableShadow = isTruthy(draggable.showDraggableShadow);
+  flat.draggableBoxShadow = flat.showDraggableShadow ? '0 0 0.2em rgba(0,0,0,0.2)' : 'none';
+  flat.draggableBoxShadowDragging = flat.showDraggableShadow ? '0 0 0.3em rgba(0,0,0,0.2)' : 'none';
   flat.useDraggableBorder = useBorder;
   flat.draggableBordersEnabled = useBorder ? '1' : '0';
 

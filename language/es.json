@@ -735,10 +735,13 @@
                       },
                       {
                         "label": "Posición de la etiqueta",
-                        "description": "Dónde aparece la etiqueta visible. Las posiciones internas se superponen a la zona sin cambiar su tamaño.",
+                        "description": "Dónde aparece la etiqueta visible. Fuera muestra solo texto arriba o abajo sin alterar los bordes de la zona. Las posiciones internas se superponen a la zona sin cambiar su tamaño.",
                         "options": [
                           {
                             "label": "Fuera arriba"
+                          },
+                          {
+                            "label": "Fuera abajo"
                           },
                           {
                             "label": "Dentro arriba izquierda"

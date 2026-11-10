@@ -2064,7 +2064,7 @@
                   "widget": "html",
                   "label": "Label",
                   "importance": "medium",
-                  "description": "The label is used by assistive technologies.",
+                  "description": "The label is used by assistive technologies. Text alignment (left/center/right) is preserved in the player.",
                   "enterMode": "div",
                   "tags": [
                     "strong",
@@ -2121,7 +2121,7 @@
                       "label": "Label position",
                       "importance": "low",
                       "default": "outside-top",
-                      "description": "Where the visible label appears. Inside positions overlay the drop zone without changing its size.",
+                      "description": "Where the visible label appears. Outside positions show plain text above or below without changing the drop zone borders. Inside positions overlay the drop zone without changing its size.",
                       "widget": "showWhen",
                       "showWhen": {
                         "rules": [
@@ -2135,6 +2135,10 @@
                         {
                           "value": "outside-top",
                           "label": "Outside top"
+                        },
+                        {
+                          "value": "outside-bottom",
+                          "label": "Outside bottom"
                         },
                         {
                           "value": "top-left",

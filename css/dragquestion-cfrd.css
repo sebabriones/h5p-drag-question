@@ -218,10 +218,6 @@ html.h5p-iframe .h5p-container.h5p-dragquestion.h5p-semi-fullscreen {
   border-color: var(--dq-dropzone-border, transparent);
 }
 
-.h5p-dragquestion .h5p-dropzone.h5p-has-label-outside > .h5p-inner {
-  border-radius: 0 0 var(--dq-dropzone-border-radius, 0.25em) var(--dq-dropzone-border-radius, 0.25em);
-}
-
 .h5p-dragquestion .h5p-dq-highlight-dz .h5p-dropzone > .h5p-inner.h5p-active,
 .h5p-dragquestion .h5p-dq-highlight-dz-always .h5p-dropzone > .h5p-inner {
   padding: 0;
@@ -319,14 +315,39 @@ html.h5p-iframe .h5p-container.h5p-dragquestion.h5p-semi-fullscreen {
   overflow: hidden;
 }
 
-.h5p-dragquestion .h5p-dropzone .h5p-label.h5p-label-pos-outside-top {
+/* Outside labels: plain text only — do not attach as a dropzone "cap".
+ * Span the dropzone width so editor text-align (left/center/right) is visible. */
+.h5p-dragquestion .h5p-dropzone .h5p-label.h5p-label-pos-outside-top,
+.h5p-dragquestion .h5p-dropzone .h5p-label.h5p-label-pos-outside-bottom {
   z-index: 1;
   left: 0;
   right: 0;
-  bottom: 100%;
   max-width: none;
-  background: #ddd;
-  border-radius: 0.25em 0.25em 0 0;
+  width: auto;
+  box-sizing: border-box;
+  padding: 0.15em 0.25em;
+  background: transparent;
+  border-radius: 0;
+  white-space: normal;
+}
+
+.h5p-dragquestion .h5p-dropzone .h5p-label.h5p-label-pos-outside-top > div,
+.h5p-dragquestion .h5p-dropzone .h5p-label.h5p-label-pos-outside-bottom > div,
+.h5p-dragquestion .h5p-dropzone .h5p-label.h5p-label-pos-outside-top > p,
+.h5p-dragquestion .h5p-dropzone .h5p-label.h5p-label-pos-outside-bottom > p {
+  max-width: 100%;
+}
+
+.h5p-dragquestion .h5p-dropzone .h5p-label.h5p-label-pos-outside-top {
+  top: auto;
+  bottom: 100%;
+  margin-bottom: 0.2em;
+}
+
+.h5p-dragquestion .h5p-dropzone .h5p-label.h5p-label-pos-outside-bottom {
+  top: 100%;
+  bottom: auto;
+  margin-top: 0.2em;
 }
 
 .h5p-dragquestion .h5p-dropzone .h5p-label.h5p-label-pos-top-left {

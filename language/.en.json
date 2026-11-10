@@ -102,10 +102,13 @@
                       },
                       {
                         "label": "Label position",
-                        "description": "Where the visible label appears. Inside positions overlay the drop zone without changing its size.",
+                        "description": "Where the visible label appears. Outside positions show plain text above or below without changing the drop zone borders. Inside positions overlay the drop zone without changing its size.",
                         "options": [
                           {
                             "label": "Outside top"
+                          },
+                          {
+                            "label": "Outside bottom"
                           },
                           {
                             "label": "Inside top left"

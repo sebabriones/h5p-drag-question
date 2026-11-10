@@ -14,6 +14,7 @@ const $ = H5P.jQuery;
 const LABEL_POSITION_DEFAULT = 'outside-top';
 const LABEL_POSITIONS = [
   'outside-top',
+  'outside-bottom',
   'top-left',
   'top-center',
   'top-right',
@@ -24,6 +25,14 @@ const LABEL_POSITIONS = [
   'bottom-center',
   'bottom-right'
 ];
+
+/**
+ * @param {string} position
+ * @returns {boolean}
+ */
+function isOutsideLabelPosition(position) {
+  return position === 'outside-top' || position === 'outside-bottom';
+}
 
 /**
  * @param {string} [position]
@@ -151,7 +160,7 @@ export default class DropZone {
           extraClass += ' h5p-has-icon-only';
         }
       }
-      else if (self.labelPosition === 'outside-top') {
+      else if (isOutsideLabelPosition(self.labelPosition)) {
         extraClass += ' h5p-has-label-outside';
       }
       else {
@@ -274,15 +283,11 @@ export default class DropZone {
   updateBackgroundOpacity() {
     var $labels = this.$dropZone.find('.h5p-label');
 
-    if (this.showLabel && this.labelDisplayMode === 'label-only' && this.labelPosition === 'outside-top') {
-      DragUtils.setOpacity($labels, 'background', this.backgroundOpacity);
-    }
-    else {
-      $labels.css({
-        backgroundColor: '',
-        backgroundImage: ''
-      });
-    }
+    // Outside labels stay plain text (no background / opacity wash).
+    $labels.css({
+      backgroundColor: '',
+      backgroundImage: ''
+    });
 
     DragUtils.setOpacity(this.$dropZone.children('.h5p-inner'), 'background', this.backgroundOpacity);
   }

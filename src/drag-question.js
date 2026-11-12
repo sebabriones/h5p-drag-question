@@ -160,6 +160,8 @@ function C(options, contentId, contentData) {
     overallFeedback: {
       popupBackgroundColor: '#ffffff',
       feedbackTextColor: '#333333',
+      feedbackBodyFontSize: 1,
+      feedbackCloseIconSize: 1.2,
       overallFeedback: []
     },
     behaviour: {
@@ -1195,6 +1197,9 @@ C.prototype.showScore = function () {
       alwaysShowClose: true,
       dismissible: true,
       popupBackgroundColor: resolved.popupBackgroundColor,
+      feedbackBodyFontSize: resolved.feedbackBodyFontSize,
+      feedbackLeadFontSize: resolved.feedbackLeadFontSize,
+      feedbackCloseIconSize: resolved.feedbackCloseIconSize,
       plainText: resolved.plainText,
       onClose: function () {
         that.showButton('show-feedback');

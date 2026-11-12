@@ -441,12 +441,18 @@ function migrateLegacyParameters(content) {
     };
     content.overallFeedback = {
       popupBackgroundColor: '#ffffff',
+      feedbackTextColor: '#333333',
+      feedbackBodyFontSize: 1,
+      feedbackCloseIconSize: 1.2,
       overallFeedback: of.map(normalizeRange53)
     };
     of = content.overallFeedback;
   }
   else if (of && typeof of === 'object') {
     if (!of.popupBackgroundColor) { of.popupBackgroundColor = '#ffffff'; }
+    if (!of.feedbackTextColor) { of.feedbackTextColor = '#333333'; }
+    if (of.feedbackBodyFontSize == null) { of.feedbackBodyFontSize = 1; }
+    if (of.feedbackCloseIconSize == null) { of.feedbackCloseIconSize = 1.2; }
     if (Array.isArray(of.overallFeedback)) {
       for (i = 0; i < of.overallFeedback.length; i++) {
         var r53 = of.overallFeedback[i] || {};
@@ -459,7 +465,13 @@ function migrateLegacyParameters(content) {
     }
   }
   else {
-    content.overallFeedback = { popupBackgroundColor: '#ffffff', overallFeedback: [] };
+    content.overallFeedback = {
+      popupBackgroundColor: '#ffffff',
+      feedbackTextColor: '#333333',
+      feedbackBodyFontSize: 1,
+      feedbackCloseIconSize: 1.2,
+      overallFeedback: []
+    };
     of = content.overallFeedback;
   }
 

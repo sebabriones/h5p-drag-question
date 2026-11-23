@@ -159,7 +159,6 @@ function C(options, contentId, contentData) {
     },
     overallFeedback: {
       popupBackgroundColor: '#ffffff',
-      feedbackTextColor: '#333333',
       feedbackBodyFontSize: 1,
       feedbackCloseIconSize: 1.2,
       overallFeedback: []
@@ -1186,7 +1185,8 @@ C.prototype.showScore = function () {
     actualPoints / maxScore,
     this.id,
     actualPoints,
-    maxScore
+    maxScore,
+    { allowHtml: true, omitLead: true }
   );
   var helpText = (this.options.behaviour.enableScoreExplanation && this.options.behaviour.applyPenalties) ? this.options.scoreExplanation : false;
   var popupSettings;
@@ -1198,7 +1198,6 @@ C.prototype.showScore = function () {
       dismissible: true,
       popupBackgroundColor: resolved.popupBackgroundColor,
       feedbackBodyFontSize: resolved.feedbackBodyFontSize,
-      feedbackLeadFontSize: resolved.feedbackLeadFontSize,
       feedbackCloseIconSize: resolved.feedbackCloseIconSize,
       plainText: resolved.plainText,
       onClose: function () {

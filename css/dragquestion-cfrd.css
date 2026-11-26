@@ -13,9 +13,6 @@ html.h5p-iframe .h5p-container.h5p-dragquestion.h5p-semi-fullscreen {
   overflow-x: auto;
 }
 
-.h5p-question-content.h5p-dragquestion-has-no-background {
-  border-bottom: 1px solid #eee;
-}
 .h5p-dragquestion > .h5p-question-content > .h5p-inner {
   position: relative;
   background-color: transparent;
